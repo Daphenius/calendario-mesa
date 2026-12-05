@@ -1,5 +1,13 @@
 # Histórico de versões — Calendário da Mesa
 
+## 5.0.0
+
+### Navegação da Mesa removido
+- O addon **Navegação da Mesa** foi descontinuado, e o que a 4.12.0 tinha acrescentado ao calendário só para ele saiu: `api.viajar()` volta a abrir o diálogo de viagem sem campos preenchidos de fora, e os hooks `calendarioMesa.viagemIniciada`, `calendarioMesa.viagemNovoDia` e `calendarioMesa.viagemTerminada` não existem mais. A viagem funciona como na 4.11.1.
+- Viagens já em andamento continuam normalmente.
+- O número sobe de 4.12.0 para 5.0.0 pela regra de versões do projeto (nenhuma parte passa de 9).
+- README atualizado: versão e Foundry 14.370 testado.
+
 ## 4.12.0
 
 ### Viagem aberta para outros módulos (Navegação da Mesa)

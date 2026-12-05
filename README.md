@@ -10,7 +10,7 @@ Se encontrar bugs ou tiver sugestões, abra uma [issue](https://github.com/Daphe
 
 ---
 
-**Versão 4.11.0** · Foundry VTT 14 · D&D 5e 6 · Português e English · Licença MIT · ✅ Testado no Foundry VTT e no D&D 5e
+**Versão 5.0.0** · Foundry VTT 14 · D&D 5e 6 · Português e English · Licença MIT · ✅ Testado no Foundry VTT e no D&D 5e
 
 ![Calendário da Mesa no Foundry VTT: janela do calendário](docs/screenshot.png)
 
@@ -46,7 +46,7 @@ Clique numa imagem para ver em tamanho maior.
 
 | | Mínimo | Testado |
 |---|---|---|
-| Foundry VTT | 14 | 14.369 |
+| Foundry VTT | 14 | 14.370 |
 | D&D 5e | — | 6.x |
 
 Cada versão é testada pelo autor dentro do Foundry VTT e do D&D 5e antes de ser publicada. Como em qualquer módulo, faça backup do mundo antes de atualizar.
@@ -227,7 +227,6 @@ Botão ⏳ no HUD: "O ritual se completa daqui a 3 dias", "Efeito da poção: 8 
 - **Passar os dias separadamente**: a viagem é conduzida um dia de cada vez, com horário de partida e das vigias, +30 min, +1 hora e "Até as 20:00", e uma caixa de **Narração** que vai para o chat e o histórico.
 - **Vigias da noite**: o mestre escolhe quantas vigias (2 horas cada) e quais jogadores; cada jogador escolhe a sua no painel **Vigias**, na tela de todos (o mestre escolhe pelos jogadores offline). **Próxima vigia** avança 2 horas; o registro vai para o histórico.
 - **Tabelas de encontro**: escolha nas configurações quais tabelas aparecem na janela de viagem.
-- **Navegação da Mesa** (addon opcional): rotas medidas com a régua no mapa, escala em km por cena e encontros de 1d100 rolados pelos jogadores condutores. Abre esta mesma viagem já preenchida.
 
 ## Histórico da campanha
 
@@ -263,7 +262,7 @@ const cal = game.modules.get("calendario-mesa").api;   // pronta depois do "read
 | `abrir()` | abre a janela do calendário |
 | `editor()` | abre o editor do calendário (mestre) |
 | `central()` | abre a Central de Configurações |
-| `viajar(padroes?)` | abre a janela da viagem (ou o diálogo para começar uma); `padroes` preenche o diálogo: `{ destino, dist, un: "km"\|"mi"\|"lg", ritmo: "lento"\|"normal"\|"rapido", hd, chance, tabela, separado, saida: "08:00", acamp: "20:00", origem }` |
+| `viajar()` | abre a janela da viagem (ou o diálogo para começar uma) |
 | `diaSagrado()` | abre o diálogo "Dia sagrado" |
 
 ### Tempo e datas
@@ -365,9 +364,6 @@ Cada nota é um Diário com os dados em `flags["calendario-mesa"].nota`:
 ```js
 Hooks.on("calendarioMesa.novoDia", (dia, quantos) => { /* dia = { td, ano, mes, dia, sem, doy } */ });
 Hooks.on("calendarioMesa.novaSemana", (dia, semanas) => { /* quantas semanas começaram */ });
-Hooks.on("calendarioMesa.viagemIniciada", (info) => { /* { id?, destino, dist, un, dias, separado, origem, inicioWt } */ });
-Hooks.on("calendarioMesa.viagemNovoDia", (info) => { /* viagem dia a dia: { id, destino, dia, dias, separado, origem } */ });
-Hooks.on("calendarioMesa.viagemTerminada", (info) => { /* { id?, destino, dias, separado, origem, interrompida } */ });
 ```
 
 ---
